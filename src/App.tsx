@@ -94,6 +94,14 @@ export default function App() {
     URL.revokeObjectURL(url);
   };
 
+  const handleGoHome = () => {
+    setIsPresetsOpen(false);
+    setIsStarterKitOpen(false);
+    setIsTroubleshooterOpen(false);
+    setIsHelpOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen bg-canvas text-primary">
       <Header
@@ -102,6 +110,7 @@ export default function App() {
         lang={lang}
         onLangChange={setLang}
         t={t}
+        onGoHome={handleGoHome}
         onOpenPresets={() => setIsPresetsOpen(true)}
         onOpenStarterKit={() => setIsStarterKitOpen(true)}
         onOpenTroubleshooter={() => setIsTroubleshooterOpen(true)}

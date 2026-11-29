@@ -1,4 +1,4 @@
-import { Layers, Sun, Moon, BookOpen, Download, Check, Terminal, Link2, Wrench, HelpCircle, Globe } from 'lucide-react';
+import { Sun, Moon, BookOpen, Download, Check, Terminal, Link2, Wrench, HelpCircle, Globe } from 'lucide-react';
 import { LANG_LIST, type Lang, type Translations } from '../i18n/translations';
 
 interface HeaderProps {
@@ -7,6 +7,7 @@ interface HeaderProps {
   lang: Lang;
   onLangChange: (lang: Lang) => void;
   t: Translations;
+  onGoHome: () => void;
   onOpenPresets: () => void;
   onOpenStarterKit: () => void;
   onOpenTroubleshooter: () => void;
@@ -25,6 +26,7 @@ export function Header({
   lang,
   onLangChange,
   t,
+  onGoHome,
   onOpenPresets,
   onOpenStarterKit,
   onOpenTroubleshooter,
@@ -40,20 +42,33 @@ export function Header({
     <header className="sticky top-0 z-30 border-b border-hairline bg-canvas/85 backdrop-blur-md">
       <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:flex-nowrap sm:px-6 sm:py-0">
         <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-hairline bg-card text-accent">
-            <Layers className="h-4 w-4" />
-          </div>
-          <div className="flex items-center gap-2.5">
-            <span className="text-sm font-semibold tracking-tight text-primary">RAG Fit</span>
-            <span className="hidden rounded border border-hairline bg-subtle px-1.5 py-0.5 font-mono text-[10px] text-muted sm:inline">
-              v1.0
-            </span>
-            {activePreset && (
-              <span className="animate-fade-in hidden border-l border-hairline pl-2.5 text-xs text-accent md:inline">
-                {activePreset}
+          <button
+            type="button"
+            onClick={onGoHome}
+            className="group flex items-center gap-2.5 rounded-lg text-left transition focus:outline-none"
+            title="Go to Home"
+          >
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-hairline bg-card shadow-xs transition-transform duration-200 group-hover:scale-105 group-hover:border-accent">
+              <svg viewBox="0 0 64 64" fill="none" className="h-6 w-6">
+                <path d="M18 22L32 14L46 22L32 30L18 22Z" className="fill-current text-accent" />
+                <path d="M18 32L32 40L46 32" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" className="text-primary" />
+                <path d="M18 42L32 50L46 42" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" className="text-accent" />
+              </svg>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-base font-bold tracking-tight text-primary transition group-hover:text-accent">
+                RAG Fit
               </span>
-            )}
-          </div>
+              <span className="hidden rounded border border-hairline bg-subtle px-1.5 py-0.5 font-mono text-[10px] text-muted sm:inline">
+                v1.0
+              </span>
+            </div>
+          </button>
+          {activePreset && (
+            <span className="animate-fade-in hidden border-l border-hairline pl-2.5 text-xs text-accent md:inline">
+              {activePreset}
+            </span>
+          )}
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
