@@ -1,4 +1,5 @@
 import { Sun, Moon, BookOpen, Download, Check, Terminal, Link2, Wrench, HelpCircle, Globe } from 'lucide-react';
+import { CURRENCIES, type CurrencyCode } from '../engine/currency';
 import { LANG_LIST, type Lang, type Translations } from '../i18n/translations';
 
 interface HeaderProps {
@@ -6,6 +7,8 @@ interface HeaderProps {
   onToggleTheme: () => void;
   lang: Lang;
   onLangChange: (lang: Lang) => void;
+  currency: CurrencyCode;
+  onCurrencyChange: (currency: CurrencyCode) => void;
   t: Translations;
   onGoHome: () => void;
   onOpenPresets: () => void;
@@ -25,6 +28,8 @@ export function Header({
   onToggleTheme,
   lang,
   onLangChange,
+  currency,
+  onCurrencyChange,
   t,
   onGoHome,
   onOpenPresets,
@@ -128,6 +133,22 @@ export function Header({
             <Download className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">{t.exportBtn}</span>
           </button>
+
+          {/* Currency Dropdown */}
+          <div className="flex items-center rounded-lg border border-hairline bg-card px-2 py-1">
+            <select
+              value={currency}
+              onChange={(e) => onCurrencyChange(e.target.value as CurrencyCode)}
+              aria-label="Select currency"
+              className="bg-transparent font-mono text-[11px] font-medium text-primary focus:outline-none"
+            >
+              {CURRENCIES.map((c) => (
+                <option key={c.code} value={c.code} className="bg-card text-primary">
+                  {c.symbol} {c.code}
+                </option>
+              ))}
+            </select>
+          </div>
 
           {/* Language Dropdown */}
           <div className="flex items-center gap-1 rounded-lg border border-hairline bg-card px-2 py-1">

@@ -9,6 +9,7 @@ import { TroubleshooterModal } from './components/TroubleshooterModal';
 import { HelpModal } from './components/HelpModal';
 import { AboutSection } from './components/AboutSection';
 import { blueprintToMarkdown, generateBlueprint } from './engine/recommender';
+import { CURRENCIES, type CurrencyCode } from './engine/currency';
 import { loadRequirementsFromUrl, syncRequirementsToUrl } from './engine/urlState';
 import { LANG_LIST, TRANSLATIONS, type Lang } from './i18n/translations';
 import type { RealLifeScenario, UserRequirements } from './types/rag';
@@ -37,6 +38,11 @@ export default function App() {
     return saved && LANG_LIST.some((l) => l.id === saved) ? saved : 'hinglish';
   });
 
+  const [currency, setCurrency] = useState<CurrencyCode>(() => {
+    const saved = localStorage.getItem('rag-fit-bento-currency') as CurrencyCode | null;
+    return saved && CURRENCIES.some((c) => c.code === saved) ? saved : 'USD';
+  });
+
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
@@ -50,6 +56,10 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('rag-fit-bento-lang', lang);
   }, [lang]);
+
+  useEffect(() => {
+    localStorage.setItem('rag-fit-bento-currency', currency);
+  }, [currency]);
 
   useEffect(() => {
     syncRequirementsToUrl(requirements);
@@ -109,6 +119,8 @@ export default function App() {
         onToggleTheme={() => setTheme((th) => (th === 'dark' ? 'light' : 'dark'))}
         lang={lang}
         onLangChange={setLang}
+        currency={currency}
+        onCurrencyChange={setCurrency}
         t={t}
         onGoHome={handleGoHome}
         onOpenPresets={() => setIsPresetsOpen(true)}
@@ -128,6 +140,7 @@ export default function App() {
           requirements={requirements}
           blueprint={blueprint}
           t={t}
+          currency={currency}
           pulseKey={pulseKey}
           onChange={handleRequirementsChange}
         />
@@ -135,6 +148,7 @@ export default function App() {
         <ArchitectureAccordion
           blueprint={blueprint}
           t={t}
+          currency={currency}
           activeLayerId={activeLayerId}
           onSelectLayer={setActiveLayerId}
         />
@@ -145,7 +159,7 @@ export default function App() {
           onInspectLayer={(id) => setActiveLayerId(id)}
         />
 
-        <AboutSection blueprint={blueprint} requirements={requirements} />
+        <AboutSection blueprint={blueprint} requirements={requirements} currency={currency} />
       </main>
 
       <PresetsModal

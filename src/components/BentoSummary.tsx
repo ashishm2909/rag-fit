@@ -1,4 +1,5 @@
 import { InfoTip } from './InfoTip';
+import { convertUsdText, formatAmount, type CurrencyCode } from '../engine/currency';
 import type { Translations } from '../i18n/translations';
 import type {
   AccessControlModel,
@@ -20,6 +21,7 @@ interface BentoSummaryProps {
   requirements: UserRequirements;
   blueprint: ProductionBlueprint;
   t: Translations;
+  currency: CurrencyCode;
   pulseKey: number;
   onChange: (next: UserRequirements) => void;
 }
@@ -43,6 +45,7 @@ export function BentoSummary({
   requirements: req,
   blueprint: bp,
   t,
+  currency,
   pulseKey,
   onChange,
 }: BentoSummaryProps) {
@@ -76,7 +79,7 @@ export function BentoSummary({
             <InfoTip text={t.estCostTip} />
           </div>
           <div className="mt-1.5 font-mono text-xl font-semibold tracking-tight text-primary">
-            {bp.estimatedMonthlyCost}
+            {convertUsdText(bp.estimatedMonthlyCost, currency)}
           </div>
           <div className="mt-1 text-xs text-muted">
             DB + LLM + hosting ({req.budget})
@@ -230,9 +233,9 @@ export function BentoSummary({
               }}
               className="w-full rounded-lg border border-hairline bg-subtle px-2.5 py-1.5 text-xs font-medium text-primary focus:border-accent focus:outline-none"
             >
-              <option value="bootstrap:solo">Free · Solo (1–2)</option>
-              <option value="growth:mid">Growth · Team (3–8)</option>
-              <option value="enterprise:platform">Enterprise · Platform</option>
+              <option value="bootstrap:solo">Free · Solo ({formatAmount(0, currency)}–{formatAmount(50, currency)})</option>
+              <option value="growth:mid">Growth · Team ({formatAmount(150, currency)}–{formatAmount(450, currency)})</option>
+              <option value="enterprise:platform">Enterprise · Platform ({formatAmount(1200, currency)}+)</option>
               <option value="bootstrap:mid">Free · Team (3–8)</option>
               <option value="growth:solo">Growth · Solo (1–2)</option>
             </select>

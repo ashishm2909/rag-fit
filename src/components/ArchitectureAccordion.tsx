@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, Check, AlertCircle } from 'lucide-react';
 import { InfoTip } from './InfoTip';
+import { convertUsdText, type CurrencyCode } from '../engine/currency';
 import type { Translations } from '../i18n/translations';
 import type { ProductionBlueprint } from '../types/rag';
 
@@ -18,6 +19,7 @@ const LAYER_TOOLTIPS: Record<string, string> = {
 interface ArchitectureAccordionProps {
   blueprint: ProductionBlueprint;
   t: Translations;
+  currency: CurrencyCode;
   activeLayerId: string;
   onSelectLayer: (id: string) => void;
 }
@@ -25,6 +27,7 @@ interface ArchitectureAccordionProps {
 export function ArchitectureAccordion({
   blueprint: bp,
   t,
+  currency,
   activeLayerId,
   onSelectLayer,
 }: ArchitectureAccordionProps) {
@@ -173,13 +176,13 @@ export function ArchitectureAccordion({
                 {t.costSplit}
                 <InfoTip text="Aapke monthly bill ka hissa kis component (LLM, Vector DB, Hosting) mein ja raha hai." />
               </span>
-              <span className="text-primary">{bp.estimatedMonthlyCost}</span>
+              <span className="text-primary">{convertUsdText(bp.estimatedMonthlyCost, currency)}</span>
             </div>
             <div className="space-y-1.5">
               {bp.costSplit.map((item) => (
                 <div key={item.label} className="flex justify-between text-xs">
                   <span className="text-secondary">{item.label}</span>
-                  <span className="font-mono text-primary">{item.value}</span>
+                  <span className="font-mono text-primary">{convertUsdText(item.value, currency)}</span>
                 </div>
               ))}
             </div>

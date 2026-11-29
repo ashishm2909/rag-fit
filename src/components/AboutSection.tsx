@@ -1,12 +1,14 @@
 import { Layers } from 'lucide-react';
+import { convertUsdText, type CurrencyCode } from '../engine/currency';
 import type { ProductionBlueprint, UserRequirements } from '../types/rag';
 
 interface AboutSectionProps {
   blueprint: ProductionBlueprint;
   requirements: UserRequirements;
+  currency: CurrencyCode;
 }
 
-export function AboutSection({ blueprint, requirements }: AboutSectionProps) {
+export function AboutSection({ blueprint, requirements, currency }: AboutSectionProps) {
   return (
     <footer className="rounded-xl border border-hairline bg-card p-4 sm:p-5">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -31,7 +33,7 @@ export function AboutSection({ blueprint, requirements }: AboutSectionProps) {
             {blueprint.layers.length}-Layer Live Stack
           </span>
           <span className="rounded-md border border-hairline bg-subtle px-2.5 py-1 font-mono text-[10px] text-muted">
-            {blueprint.estimatedMonthlyCost}
+            {convertUsdText(blueprint.estimatedMonthlyCost, currency)}
           </span>
           <span className="rounded-md border border-hairline bg-subtle px-2.5 py-1 font-mono text-[10px] text-accent">
             100% Live Engine
