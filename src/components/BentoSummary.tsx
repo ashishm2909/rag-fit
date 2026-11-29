@@ -114,7 +114,7 @@ export function BentoSummary({
 
       {/* Compact Horizontal Requirement Bar */}
       <div className="rounded-xl border border-hairline bg-card p-3.5 space-y-3">
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7">
           <div>
             <label className="mb-1 flex items-center font-mono text-[10px] uppercase tracking-wider text-muted">
               <span>{t.domainLabel}</span>

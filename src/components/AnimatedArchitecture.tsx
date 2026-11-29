@@ -47,14 +47,21 @@ const FLOW_DESCRIPTIONS: Record<string, { io: string; nextHint: string }> = {
 
 function FlowConnector({ active }: { active: boolean }) {
   return (
-    <div className="hidden items-center justify-center lg:flex">
-      <div className="relative h-px w-6 overflow-hidden bg-hairline">
-        {active && (
-          <div className="animate-flow-dot absolute inset-y-0 left-0 w-3 rounded-full bg-accent" />
-        )}
+    <>
+      {/* Desktop horizontal connector */}
+      <div className="hidden items-center justify-center lg:flex">
+        <div className="relative h-px w-6 overflow-hidden bg-hairline">
+          {active && (
+            <div className="animate-flow-dot absolute inset-y-0 left-0 w-3 rounded-full bg-accent" />
+          )}
+        </div>
+        <ArrowRight className={`h-3 w-3 -ml-1 ${active ? 'text-accent' : 'text-muted'}`} />
       </div>
-      <ArrowRight className={`h-3 w-3 -ml-1 ${active ? 'text-accent' : 'text-muted'}`} />
-    </div>
+      {/* Mobile / Tablet vertical connector */}
+      <div className="flex items-center justify-center py-0.5 lg:hidden">
+        <ArrowDown className={`h-3.5 w-3.5 ${active ? 'text-accent animate-bounce' : 'text-muted'}`} />
+      </div>
+    </>
   );
 }
 

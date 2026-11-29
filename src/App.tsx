@@ -136,7 +136,7 @@ export default function App() {
           onInspectLayer={(id) => setActiveLayerId(id)}
         />
 
-        <AboutSection />
+        <AboutSection blueprint={blueprint} requirements={requirements} />
       </main>
 
       <PresetsModal
