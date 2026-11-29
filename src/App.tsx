@@ -7,6 +7,7 @@ import { PresetsModal } from './components/PresetsModal';
 import { StarterKitModal } from './components/StarterKitModal';
 import { TroubleshooterModal } from './components/TroubleshooterModal';
 import { HelpModal } from './components/HelpModal';
+import { AboutSection } from './components/AboutSection';
 import { blueprintToMarkdown, generateBlueprint } from './engine/recommender';
 import { loadRequirementsFromUrl, syncRequirementsToUrl } from './engine/urlState';
 import { LANG_LIST, TRANSLATIONS, type Lang } from './i18n/translations';
@@ -134,6 +135,8 @@ export default function App() {
           t={t}
           onInspectLayer={(id) => setActiveLayerId(id)}
         />
+
+        <AboutSection />
       </main>
 
       <PresetsModal
